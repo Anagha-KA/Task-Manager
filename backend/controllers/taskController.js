@@ -74,7 +74,7 @@ async function updateTask(req,res,next){
       {new: true, runValidators: true}
     );
 
-    if(!task) return res.status(404).json({message: "Task not found"});
+    if(!task)return res.status(404).json({message: "Task not found"});
     res.json({task});
   } catch (error) {
     next(error);
