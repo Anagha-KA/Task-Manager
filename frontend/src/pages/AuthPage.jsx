@@ -66,11 +66,6 @@ export default function AuthPage() {
       <section className="auth-panel">
         <div className="auth-card">
         <p className = 'login-brand'>Task Manager</p>
-          {/* <div className="mobile-brand">
-            <div className="brand-mark"><CheckSquare size={22} /></div>
-            <span className="brand-name">Daymark</span>
-          </div> */}
-
           <p className="eyebrow">{isRegistering ? "GET STARTED" : "WELCOME BACK"}</p>
           <h2>{isRegistering ? "Create your account" : "Sign in to your space"}</h2>
           <p className="auth-subtitle">

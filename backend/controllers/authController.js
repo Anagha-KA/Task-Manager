@@ -4,9 +4,8 @@ const User = require("../models/User");
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function createToken(userId) {
-  return jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: "7d" });
+  return jwt.sign({ userId }, process.env.JWT_SECRET, {expiresIn: "7d"});
 }
-
 function publicUser(user) {
   return {
     id: user._id,
@@ -14,7 +13,6 @@ function publicUser(user) {
     email: user.email,
   };
 }
-
 async function register(req, res, next) {
   try {
     const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
@@ -41,7 +39,6 @@ async function register(req, res, next) {
     }
 
     const user = await User.create({ name, email, password });
-
     return res.status(201).json({
       token: createToken(user._id.toString()),
       user: publicUser(user),
@@ -53,7 +50,6 @@ async function register(req, res, next) {
     next(error);
   }
 }
-
 async function login(req, res, next) {
   try {
     const email = typeof req.body.email === "string"
@@ -69,7 +65,6 @@ async function login(req, res, next) {
     if (!user || !(await user.comparePassword(password))) {
       return res.status(401).json({ message: "Email or password is incorrect" });
     }
-
     return res.json({
       token: createToken(user._id.toString()),
       user: publicUser(user),
@@ -78,9 +73,7 @@ async function login(req, res, next) {
     next(error);
   }
 }
-
 function getMe(req, res) {
   return res.json({ user: publicUser(req.user) });
 }
-
 module.exports = { register, login, getMe };
